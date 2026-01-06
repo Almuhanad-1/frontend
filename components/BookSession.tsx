@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { User, Mail, Globe, MessageSquare, Loader2, Send, ChevronLeft } from 'lucide-react';
 import { Button } from './Button';
@@ -16,8 +15,8 @@ export const BookSession: React.FC = () => {
   });
   const [focus, setFocus] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = ( Leeds: React.FormEvent) => {
+    Leeds.preventDefault();
     setStatus('sending');
 
     // Prepare mailto link
@@ -141,7 +140,7 @@ export const BookSession: React.FC = () => {
                  <MessageSquare size={20} />
                </div>
                <textarea
-                 placeholder="Not I but We"
+                 placeholder="Briefly describe your business goals and the specific challenges you'd like to solve..."
                  value={formData.message}
                  onChange={(e) => setFormData({...formData, message: e.target.value})}
                  onFocus={() => setFocus('message')}
