@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alt Founders - Organic Personal Branding & Content Systems for Founders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Outfit', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                dark: '#020410', // Deep Navy/Black
+                card: '#0B1021', // Dark Card BG
+                blue: '#3b82f6', // Standard Blue
+                accent: '#22d3ee', // Electric Cyan/Blue for highlights
+                purple: '#d946ef', // Magenta/Purple
+                text: '#f8fafc', // Off-white text
+                muted: '#94a3b8', // Gray text
+              }
+            },
+            boxShadow: {
+              'glow-blue': '0 0 20px -5px rgba(34, 211, 238, 0.5)',
+              'glow-purple': '0 0 30px -10px rgba(217, 70, 239, 0.4)',
+              'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.3)',
+            },
+            backgroundImage: {
+              'noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
+              'gradient-dark': 'linear-gradient(to bottom, #020410, #0B1021)',
+            },
+            animation: {
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Smooth Scrolling */
+      html {
+        scroll-behavior: smooth;
+        background-color: #020410;
+        color: white;
+      }
+
+      /* Grid Background */
+      .bg-grid-pattern {
+        background-size: 50px 50px;
+        background-image: 
+          linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+      }
+      
+      .grid-cross {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(circle at 1px 1px, rgba(34, 211, 238, 0.3) 1px, transparent 0);
+        background-size: 50px 50px;
+        opacity: 0.5;
+      }
+
+      /* Noise Overlay */
+      .bg-noise {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 50;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+      }
+
+      /* Glassmorphism Utilities - Dark Mode */
+      .glass-panel-dark {
+        background: rgba(11, 16, 33, 0.6);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      
+      .glass-card-hover {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .glass-card-hover:hover {
+        transform: translateY(-5px) scale(1.01);
+        box-shadow: 0 0 30px rgba(34, 211, 238, 0.15);
+        border-color: rgba(34, 211, 238, 0.3);
+      }
+
+      .glass-shape {
+        background: radial-gradient(circle at center, rgba(34, 211, 238, 0.15), rgba(217, 70, 239, 0.05));
+        backdrop-filter: blur(60px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 0 50px rgba(34, 211, 238, 0.1);
+      }
+
+      body {
+        background-color: #020410;
+      }
+      
+      /* Typography enhancements */
+      h1, h2, h3, h4, h5, h6 {
+        letter-spacing: -0.02em;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "react-dom": "https://esm.sh/react-dom@^19.2.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
