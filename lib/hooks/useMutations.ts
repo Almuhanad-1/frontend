@@ -1,8 +1,9 @@
-import { useMutation } from '@tanstack/react-query';
-import { api } from '../api';
+import { useMutation } from "@tanstack/react-query";
+import { api } from "../api";
 
 interface SubscriptionData {
   email: string;
+  name?: string;
   type?: string;
 }
 
@@ -15,14 +16,12 @@ interface BookingData {
 
 export function useSubscribeMutation() {
   return useMutation({
-    mutationFn: (data: SubscriptionData) =>
-      api.post('/subscribe', data),
+    mutationFn: (data: SubscriptionData) => api.post("/subscribe", data),
   });
 }
 
 export function useBookingMutation() {
   return useMutation({
-    mutationFn: (data: BookingData) =>
-      api.post('/booking', data),
+    mutationFn: (data: BookingData) => api.post("/booking", data),
   });
 }
