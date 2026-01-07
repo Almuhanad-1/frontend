@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Button } from './Button';
 import { Loader2 } from 'lucide-react';
-import { useNavigation } from './NavigationContext';
+import { Link, useMatchRoute } from '@tanstack/react-router';
 import { Logo } from './Logo';
 
 export const Footer: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const footerRef = useRef<HTMLDivElement>(null);
-  const { navigateTo, currentPage } = useNavigation();
+  const matchRoute = useMatchRoute();
   
   // Form State
   const [formData, setFormData] = useState({ name: '', email: '' });
@@ -56,11 +56,10 @@ export const Footer: React.FC = () => {
     setTimeout(() => setStatus('idle'), 3000);
   };
 
-  const handleNavClick = (targetPage: 'home' | 'services' | 'about' | 'blog') => {
-    if (currentPage === targetPage) {
+  const handleNavClick = (targetPath: string) => {
+    const isCurrentPage = matchRoute({ to: targetPath });
+    if (isCurrentPage) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      navigateTo(targetPage);
     }
   };
 
@@ -75,9 +74,9 @@ export const Footer: React.FC = () => {
         
         {/* Top Section: Brand & Bio - Centered */}
         <div className={`max-w-3xl mx-auto flex flex-col items-center text-center transition-all duration-1000 ease-out transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="mb-8 cursor-pointer group" onClick={() => handleNavClick('home')}>
+          <Link to="/" className="mb-8 cursor-pointer group" onClick={() => handleNavClick('/')}>
              <Logo className="h-12 md:h-16 group-hover:scale-105 transition-transform duration-300" />
-          </div>
+          </Link>
           <p className="text-gray-400 text-lg leading-relaxed font-light">
             We help business founders build a strong personal brand and a clear content system that attracts trust, authority, and the right opportunities for their business.
           </p>
@@ -86,30 +85,34 @@ export const Footer: React.FC = () => {
         {/* Middle Section: Navigation Links (Centered) */}
         <div className={`flex justify-center py-12 md:py-16 transition-all duration-1000 delay-200 ease-out transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
            <nav className="flex flex-wrap justify-center gap-8 md:gap-16">
-                <button 
-                  onClick={() => handleNavClick('home')}
+                <Link
+                  to="/"
+                  onClick={() => handleNavClick('/')}
                   className="text-lg font-medium transition-all duration-300 hover:-translate-y-1 text-gray-400 hover:text-white"
                 >
                   Home
-                </button>
-                <button 
-                  onClick={() => handleNavClick('services')}
+                </Link>
+                <Link
+                  to="/services"
+                  onClick={() => handleNavClick('/services')}
                   className="text-lg font-medium transition-all duration-300 hover:-translate-y-1 text-gray-400 hover:text-white"
                 >
                   Services
-                </button>
-                <button 
-                  onClick={() => handleNavClick('about')}
+                </Link>
+                <Link
+                  to="/about"
+                  onClick={() => handleNavClick('/about')}
                   className="text-lg font-medium transition-all duration-300 hover:-translate-y-1 text-gray-400 hover:text-white"
                 >
                   About
-                </button>
-                <button 
-                  onClick={() => handleNavClick('blog')}
+                </Link>
+                <Link
+                  to="/blog"
+                  onClick={() => handleNavClick('/blog')}
                   className="text-lg font-medium transition-all duration-300 hover:-translate-y-1 text-gray-400 hover:text-white"
                 >
                   Blog
-                </button>
+                </Link>
            </nav>
         </div>
 

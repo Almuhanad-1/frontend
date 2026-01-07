@@ -1,11 +1,11 @@
 import React from 'react';
 import { ArrowRight, ShieldAlert, EyeOff, Unlink, TrendingDown, HeartHandshake, Microscope, TrendingUp, ShieldCheck, Target, Sparkles } from 'lucide-react';
 import { Button } from './Button';
-import { useNavigation } from './NavigationContext';
+import { Link, useRouter } from '@tanstack/react-router';
 import { Newsletter } from './Newsletter';
 
 export const AboutPage: React.FC = () => {
-  const { navigateTo } = useNavigation();
+  const router = useRouter();
   
   const partners = [
     {
@@ -110,7 +110,7 @@ export const AboutPage: React.FC = () => {
                      <p>Alt Founders was built to close that gap. Our mission is to transform digital presence into a high-performance growth engine that builds authority, earns trust, and delivers measurable results.</p>
                   </div>
                   <div className="pt-4">
-                     <Button variant="primary" className="group w-full sm:w-[340px] whitespace-nowrap" onClick={() => navigateTo('booking')}>
+                     <Button variant="primary" className="group w-full sm:w-[340px] whitespace-nowrap" onClick={() => router.navigate({ to: '/booking' })}>
                         Book a Free Review Session
                         <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                      </Button>

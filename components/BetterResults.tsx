@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { TrendingUp, ArrowRight, BarChart3, PieChart } from 'lucide-react';
 import { Button } from './Button';
-import { useNavigation } from './NavigationContext';
+import { Link, useRouter } from '@tanstack/react-router';
 
 export const BetterResults: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const { navigateTo } = useNavigation();
+  const router = useRouter();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -70,10 +70,10 @@ export const BetterResults: React.FC = () => {
              </div>
 
              <div className="pt-4">
-                <Button 
-                  variant="primary" 
+                <Button
+                  variant="primary"
                   className="w-full sm:w-auto"
-                  onClick={() => navigateTo('booking')}
+                  onClick={() => router.navigate({ to: '/booking' })}
                 >
                    Book a Free Review Session
                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />

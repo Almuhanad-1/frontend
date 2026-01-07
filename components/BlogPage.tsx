@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Search, ArrowUpRight, Calendar, User, Clock, ChevronLeft, Share2, Bookmark, List, AlignLeft, FileText, Download, Sparkles } from 'lucide-react';
-import { useNavigation } from './NavigationContext';
+import { Link, useRouter } from '@tanstack/react-router';
 import { Newsletter } from './Newsletter';
 import { Button } from './Button';
 
@@ -164,7 +164,7 @@ const posts = [
 const categories = ["All", "Personal Branding", "Content Systems", "Founder Authority"];
 
 export const BlogPage: React.FC = () => {
-  const { navigateTo } = useNavigation();
+  const router = useRouter();
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPost, setSelectedPost] = useState<any>(null);
@@ -294,14 +294,14 @@ export const BlogPage: React.FC = () => {
                                     Want my blueprint to get more traffic to your content using free traffic multipliers?
                                 </h3>
                                 <p className="text-gray-300 text-lg leading-relaxed">
-                                    Download my <span onClick={() => navigateTo('lead-capture')} className="text-brand-accent font-bold underline decoration-brand-accent/30 underline-offset-4 cursor-pointer hover:text-white transition-colors">Content Distribution Checklist</span> with the list multipliers, social media multipliers, and content multipliers I use. Inside you'll get links to examples for every free traffic multiplier.
+                                    Download my <Link to="/lead-capture" className="text-brand-accent font-bold underline decoration-brand-accent/30 underline-offset-4 cursor-pointer hover:text-white transition-colors">Content Distribution Checklist</Link> with the list multipliers, social media multipliers, and content multipliers I use. Inside you'll get links to examples for every free traffic multiplier.
                                 </p>
                             </div>
                             <div className="w-full sm:w-auto">
-                                <Button 
-                                  variant="primary" 
+                                <Button
+                                  variant="primary"
                                   className="w-full sm:w-[300px] whitespace-nowrap py-5 text-xl"
-                                  onClick={() => navigateTo('lead-capture')}
+                                  onClick={() => router.navigate({ to: '/lead-capture' })}
                                 >
                                     Download Checklist
                                 </Button>

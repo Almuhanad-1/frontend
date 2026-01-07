@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Check, ArrowRight, User, DollarSign, Magnet, MousePointerClick } from 'lucide-react';
 import { Button } from './Button';
-import { useNavigation } from './NavigationContext';
+import { Link, useRouter } from '@tanstack/react-router';
 
 const benefits = [
   "Stop losing customers to competitors with a stronger online presence",
@@ -12,7 +12,7 @@ const benefits = [
 ];
 
 export const Hero: React.FC = () => {
-  const { navigateTo } = useNavigation();
+  const router = useRouter();
 
   const handleScrollToNewsletter = () => {
     const section = document.getElementById('newsletter-section');
@@ -77,10 +77,10 @@ export const Hero: React.FC = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-6 animate-fade-in-up opacity-0" style={{animationDelay: '0.4s'}}>
-              <Button 
-                variant="primary" 
+              <Button
+                variant="primary"
                 className="group w-full sm:w-auto min-w-[280px] whitespace-nowrap"
-                onClick={() => navigateTo('booking')}
+                onClick={() => router.navigate({ to: '/booking' })}
               >
                 Book a Free Review Session
                 <ArrowRight className="ml-2 w-10 h-10 group-hover:translate-x-1 transition-transform" />

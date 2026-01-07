@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Check, ArrowRight, PenTool, Magnet, MessageSquare, Shield, MousePointerClick, Zap, Cloud, Calendar, Smile, Box, X, Frown, Star, Sparkles, ChevronRight, Workflow, Target, CheckCircle2, User, Users, Crosshair, Cpu, Activity } from 'lucide-react';
 import { Button } from './Button';
-import { useNavigation } from './NavigationContext';
+import { Link, useRouter } from '@tanstack/react-router';
 import { Newsletter } from './Newsletter';
 
 // ScrollReveal Component for smooth scroll animations
@@ -25,8 +25,8 @@ const ScrollReveal: React.FC<{ children: React.ReactNode; className?: string; de
   }, []);
 
   return (
-    <div 
-      ref={ref} 
+    <div
+      ref={ref}
       className={`transition-all duration-1000 ease-out transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'} ${className}`}
       style={{ transitionDelay: delay }}
     >
@@ -36,7 +36,7 @@ const ScrollReveal: React.FC<{ children: React.ReactNode; className?: string; de
 };
 
 export const ServicesPage: React.FC = () => {
-  const { navigateTo } = useNavigation();
+  const router = useRouter();
   const [activeFunnelStage, setActiveFunnelStage] = useState<number>(6);
 
   const positivePoints = [
@@ -194,10 +194,10 @@ export const ServicesPage: React.FC = () => {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button 
-                  variant="primary" 
+                <Button
+                  variant="primary"
                   className="group w-full sm:w-[340px] whitespace-nowrap"
-                  onClick={() => navigateTo('booking')}
+                  onClick={() => router.navigate({ to: '/booking' })}
                 >
                   Book a Free Review Session
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -336,10 +336,10 @@ export const ServicesPage: React.FC = () => {
           
           {/* CTA Footer */}
           <div className="flex justify-center mt-16">
-            <Button 
-               variant="primary" 
+            <Button
+               variant="primary"
                className="w-full sm:w-[340px] whitespace-nowrap"
-               onClick={() => navigateTo('booking')}
+               onClick={() => router.navigate({ to: '/booking' })}
             >
                Book a Free Review Session
                <ArrowRight className="ml-2 w-5 h-5" />

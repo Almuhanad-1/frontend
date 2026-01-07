@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Play, Eye, Smartphone, Search, Clock, Layers, ChevronLeft, Hash, Target, Lightbulb, Users, Layout, PenTool, Award, ShieldCheck, ShieldAlert, FileText, Pencil, Goal, HelpCircle, Compass, Watch, Briefcase, Check, Frown, Heart, User, ChevronRight } from 'lucide-react';
 import { Button } from './Button';
-import { useNavigation } from './NavigationContext';
+import { Link, useRouter } from '@tanstack/react-router';
 import { Newsletter } from './Newsletter';
 import { Spotlight } from './Spotlight';
 
@@ -30,8 +30,8 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({ children, className = "", d
   }, []);
 
   return (
-    <div 
-      ref={ref} 
+    <div
+      ref={ref}
       className={`transition-all duration-1000 ease-out transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'} ${className}`}
       style={{ transitionDelay: delay, ...props.style }}
       {...props}
@@ -144,7 +144,7 @@ const goldWristSteps = [
 // ------------------- COMPONENTS -------------------
 
 export const PortfolioPage: React.FC = () => {
-  const { navigateTo } = useNavigation();
+  const router = useRouter();
   const [selectedProject, setSelectedProject] = useState<number | null>(null);
 
   useEffect(() => {
@@ -274,7 +274,7 @@ export const PortfolioPage: React.FC = () => {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
            <div className="text-center pt-12">
-              <Button variant="primary" onClick={() => navigateTo('booking')}>Start Your Own Project</Button>
+              <Button variant="primary" onClick={() => router.navigate({ to: '/booking' })}>Start Your Own Project</Button>
            </div>
         </div>
       </div>

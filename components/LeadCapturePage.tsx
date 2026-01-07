@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, CheckCircle2, Loader2, Send, AlertCircle } from 'lucide-react';
 import { Button } from './Button';
-import { useNavigation } from './NavigationContext';
+import { Link, useRouter } from '@tanstack/react-router';
 
 export const LeadCapturePage: React.FC = () => {
-  const { navigateTo } = useNavigation();
+  const router = useRouter();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [formData, setFormData] = useState({ firstName: '', email: '' });
   const [errors, setErrors] = useState<{ firstName?: boolean; email?: boolean }>({});
@@ -87,13 +87,13 @@ export const LeadCapturePage: React.FC = () => {
 
       {/* Back Button - Fixed Z-Index Issue */}
       <div className="fixed top-24 left-4 md:left-8 z-[150]">
-         <button 
-           onClick={() => navigateTo('blog')}
+         <Link
+           to="/blog"
            className="flex items-center gap-2 text-gray-400 hover:text-brand-accent transition-all group px-5 py-2.5 bg-brand-card/60 backdrop-blur-md rounded-full border border-white/5 hover:border-brand-accent/30 shadow-xl pointer-events-auto"
          >
            <ChevronLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
            <span className="font-bold text-sm tracking-wide">Back to Article</span>
-         </button>
+         </Link>
       </div>
 
       {/* Background Decor */}

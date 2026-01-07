@@ -2,12 +2,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { CheckCircle2, Sparkles, User, Layout } from 'lucide-react';
 import { Button } from './Button';
-import { useNavigation } from './NavigationContext';
+import { Link, useRouter } from '@tanstack/react-router';
 
 export const About: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const { navigateTo } = useNavigation();
+  const router = useRouter();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -108,10 +108,10 @@ export const About: React.FC = () => {
              </div>
 
              <div className="flex justify-center md:justify-start pt-10">
-               <Button 
-                variant="primary" 
+               <Button
+                variant="primary"
                 className="w-full sm:w-[340px] whitespace-nowrap"
-                onClick={() => navigateTo('booking')}
+                onClick={() => router.navigate({ to: '/booking' })}
                >
                  Book a Free Review Session
                </Button>
