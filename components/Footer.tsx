@@ -1,17 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Button } from './Button';
-import { Loader2 } from 'lucide-react';
+import { Loader2, CheckCircle } from 'lucide-react';
 import { Link, useMatchRoute } from '@tanstack/react-router';
 import { Logo } from './Logo';
+import { useSubscribeMutation } from '../lib/hooks/useMutations';
 
 export const Footer: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const footerRef = useRef<HTMLDivElement>(null);
   const matchRoute = useMatchRoute();
-  
+
   // Form State
-  const [formData, setFormData] = useState({ name: '', email: '' });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [email, setEmail] = useState('');
+  const { mutate: subscribe, isPending, isSuccess, isError, error } = useSubscribeMutation();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -37,23 +38,16 @@ export const Footer: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('sending');
+    if (!email.trim()) return;
 
-    const subject = encodeURIComponent("Newsletter Signup Request (Footer)");
-    const body = encodeURIComponent(`New subscriber details:\n\nName: ${formData.name}\nEmail: ${formData.email}`);
-    const mailtoUrl = `mailto:desinger.pain@gmail.com?subject=${subject}&body=${body}`;
-    
-    // Create a temporary link and click it to trigger mailto reliably
-    const link = document.createElement('a');
-    link.href = mailtoUrl;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
-    // Update UI state
-    setStatus('sent');
-    setFormData({ name: '', email: '' });
-    setTimeout(() => setStatus('idle'), 3000);
+    subscribe(
+      { email, type: 'newsletter' },
+      {
+        onSuccess: () => {
+          setEmail('');
+        },
+      }
+    );
   };
 
   const handleNavClick = (targetPath: string) => {
@@ -126,43 +120,42 @@ export const Footer: React.FC = () => {
                </p>
                
                <form className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start items-center" onSubmit={handleSubmit}>
-                  <div className="relative group w-full sm:w-auto">
-                     <input 
-                       type="text" 
-                       placeholder="Name"
-                       value={formData.name}
-                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                       className="w-full sm:w-48 bg-white/5 border border-white/10 rounded-xl px-4 h-12 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-white/10 transition-all"
+                  <div className="relative group w-full sm:w-auto flex-1">
+                     <input
+                       type="email"
+                       placeholder="Your email address"
+                       value={email}
+                       onChange={(e) => setEmail(e.target.value)}
+                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 h-12 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-white/10 transition-all"
                        required
+                       disabled={isPending || isSuccess}
                      />
                   </div>
-                  <div className="relative group w-full sm:w-auto">
-                     <input 
-                       type="email" 
-                       placeholder="Email" 
-                       value={formData.email}
-                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                       className="w-full sm:w-48 bg-white/5 border border-white/10 rounded-xl px-4 h-12 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-white/10 transition-all"
-                       required
-                     />
-                  </div>
-                  <Button 
-                    type="submit" 
-                    variant="primary" 
-                    className="h-12 px-6 text-base w-full sm:w-auto min-w-[100px]"
-                    disabled={status === 'sending' || status === 'sent'}
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    className="h-12 px-6 text-base w-full sm:w-auto min-w-[120px]"
+                    disabled={isPending || isSuccess}
                   >
-                     {status === 'sending' ? (
+                     {isPending ? (
                        <span className="flex items-center gap-2">
-                         <Loader2 className="animate-spin" size={18} /> Opening...
+                         <Loader2 className="animate-spin" size={18} /> Subscribing...
                        </span>
-                     ) : status === 'sent' ? (
-                       'Opened!'
+                     ) : isSuccess ? (
+                       <span className="flex items-center gap-2">
+                         <CheckCircle size={18} /> Subscribed!
+                       </span>
                      ) : (
                        'Join Now'
                      )}
                   </Button>
                </form>
+
+               {isError && (
+                 <p className="text-red-400 text-sm">
+                   {error?.message || 'Failed to subscribe. Please try again.'}
+                 </p>
+               )}
             </div>
 
             {/* Right: Social Icons (YouTube, WhatsApp) */}
