@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { BlogPage } from '../../components/BlogPage';
+import { BlogList } from '../../components/BlogList';
 
 export const Route = createFileRoute('/blog/')({
-  component: BlogPage,
+  component: BlogList,
 });
