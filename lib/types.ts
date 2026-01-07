@@ -5,7 +5,7 @@ export interface Post {
   slug: string;
   excerpt: string;
   content: string;
-  featured_image_url: string | null;
+  featured_image: string | null;
   category: Category;
   author: Author;
   tags: Tag[];
