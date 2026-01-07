@@ -1,75 +1,22 @@
+import React from "react";
+import { RouterProvider, createRouter } from '@tanstack/react-router';
+import { routeTree } from './routeTree.gen';
 
-import React from 'react';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { BusinessNeeds } from './components/BusinessNeeds';
-import { About } from './components/About';
-import { Testimonials } from './components/Testimonials';
-import { ClientReviews } from './components/ClientReviews';
-import { BetterResults } from './components/BetterResults';
-import { Newsletter } from './components/Newsletter';
-import { Footer } from './components/Footer';
-import { Spotlight } from './components/Spotlight';
-import { NavigationProvider, useNavigation } from './components/NavigationContext';
-import { BookSession } from './components/BookSession';
-import { ServicesPage } from './components/ServicesPage';
-import { AboutPage } from './components/AboutPage';
-import { BlogPage } from './components/BlogPage';
-import { LeadCapturePage } from './components/LeadCapturePage';
+// Create router instance
+const router = createRouter({ routeTree });
 
-const MainContent: React.FC = () => {
-  const { currentPage, refreshKey } = useNavigation();
-
-  const showNavAndFooter = currentPage !== 'lead-capture';
-
-  return (
-    <>
-      <div className="bg-noise"></div>
-      
-      {/* Fixed Background Elements */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="bg-grid-pattern w-full h-full absolute top-0 left-0"></div>
-        <div className="grid-cross w-full h-full absolute top-0 left-0"></div>
-      </div>
-
-      {/* Global Navbar - Conditional */}
-      {showNavAndFooter && <Navbar />}
-
-      <main className="relative z-10 flex-grow">
-        {/* Dynamic Scroll Spotlight - Visible on all pages */}
-        <Spotlight />
-
-        {currentPage === 'home' && (
-          <div key={refreshKey} className="animate-fade-in-up">
-            <Hero />
-            <BusinessNeeds />
-            <About />
-            <Testimonials />
-            <ClientReviews />
-            <BetterResults />
-            <Newsletter />
-          </div>
-        )}
-        {currentPage === 'booking' && <BookSession key={refreshKey} />}
-        {currentPage === 'services' && <ServicesPage key={refreshKey} />}
-        {currentPage === 'about' && <AboutPage key={refreshKey} />}
-        {currentPage === 'blog' && <BlogPage key={refreshKey} />}
-        {currentPage === 'lead-capture' && <LeadCapturePage key={refreshKey} />}
-      </main>
-
-      {/* Global Footer - Conditional */}
-      {showNavAndFooter && <Footer />}
-    </>
-  );
-};
+// Register router for type safety
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+}
 
 function App() {
   return (
-    <div className="min-h-screen bg-brand-dark text-brand-text font-sans selection:bg-brand-accent selection:text-brand-dark relative flex flex-col">
-      <NavigationProvider>
-        <MainContent />
-      </NavigationProvider>
-      
+    <>
+      <RouterProvider router={router} />
+
       {/* Global Animation Styles */}
       <style>{`
         /* Utility for fixing glitches */
