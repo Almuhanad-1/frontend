@@ -1,48 +1,32 @@
 import React, { useState } from 'react';
-import { User, Mail, Globe, MessageSquare, Loader2, Send, ChevronLeft } from 'lucide-react';
+import { Link, useRouter } from '@tanstack/react-router';
+import { User, Mail, Globe, MessageSquare, Loader2, Send, ChevronLeft, CheckCircle } from 'lucide-react';
 import { Button } from './Button';
-import { useNavigation } from './NavigationContext';
 import { Spotlight } from './Spotlight';
+import { useBookingMutation } from '../lib/hooks/useMutations';
 
 export const BookSession: React.FC = () => {
-  const { navigateTo, previousPage } = useNavigation();
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const router = useRouter();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    website: '',
+    company: '',
     message: ''
   });
   const [focus, setFocus] = useState<string | null>(null);
+  const { mutate: submitBooking, isPending, isSuccess, isError, error } = useBookingMutation();
 
-  const handleSubmit = ( Leeds: React.FormEvent) => {
-    Leeds.preventDefault();
-    setStatus('sending');
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
 
-    // Prepare mailto link
-    const subject = encodeURIComponent(`Session Request: ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\n` +
-      `Email: ${formData.email}\n` +
-      `Website/Social Links:\n${formData.website}\n\n` +
-      `Message:\n${formData.message}`
-    );
-    
-    const mailtoUrl = `mailto:desinger.pain@gmail.com?subject=${subject}&body=${body}`;
-    
-    // Trigger mailto
-    const link = document.createElement('a');
-    link.href = mailtoUrl;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    // Simulate success state
-    setStatus('sent');
-    setTimeout(() => {
-      setStatus('idle');
-      navigateTo('home');
-    }, 2000);
+    submitBooking(formData, {
+      onSuccess: () => {
+        setFormData({ name: '', email: '', company: '', message: '' });
+        setTimeout(() => {
+          router.navigate({ to: '/' });
+        }, 2000);
+      },
+    });
   };
 
   return (
@@ -51,15 +35,15 @@ export const BookSession: React.FC = () => {
       {/* Animation Light Circle (Spotlight) */}
       <Spotlight />
 
-      {/* Back Button - Updated to Fixed/Higher Z-Index */}
+      {/* Back Button */}
       <div className="fixed top-28 left-4 md:left-8 z-[150]">
-         <button 
-           onClick={() => navigateTo(previousPage)}
+         <Link
+           to="/"
            className="flex items-center gap-2 bg-brand-card/80 backdrop-blur-md border border-white/10 px-5 py-2.5 rounded-full text-white hover:text-brand-dark transition-all shadow-xl group hover:bg-brand-accent cursor-pointer pointer-events-auto"
          >
            <ChevronLeft size={18} className="group-hover:-translate-x-1 transition-transform pointer-events-none" />
            <span className="font-bold text-sm pointer-events-none select-none">Back</span>
-         </button>
+         </Link>
       </div>
 
       {/* Background Ambience */}
@@ -99,6 +83,7 @@ export const BookSession: React.FC = () => {
                  onBlur={() => setFocus(null)}
                  className="w-full bg-black/40 border border-white/10 rounded-xl py-4 h-16 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-black/60 transition-all"
                  required
+                 disabled={isPending || isSuccess}
                />
             </div>
 
@@ -119,18 +104,20 @@ export const BookSession: React.FC = () => {
                />
             </div>
 
-            {/* Website / Social URL - Converted to Textarea */}
-            <div className={`relative group transition-all duration-300 ${focus === 'website' ? 'scale-[1.01]' : ''}`}>
+            {/* Company */}
+            <div className={`relative group transition-all duration-300 ${focus === 'company' ? 'scale-[1.01]' : ''}`}>
                <div className="absolute top-4 left-4 text-gray-500 group-focus-within:text-brand-accent transition-colors pointer-events-none">
                  <Globe size={20} />
                </div>
-               <textarea
-                 placeholder="Website or Social Media Links (Optional)"
-                 value={formData.website}
-                 onChange={(e) => setFormData({...formData, website: e.target.value})}
-                 onFocus={() => setFocus('website')}
+               <input
+                 type="text"
+                 placeholder="Company Name (Optional)"
+                 value={formData.company}
+                 onChange={(e) => setFormData({...formData, company: e.target.value})}
+                 onFocus={() => setFocus('company')}
                  onBlur={() => setFocus(null)}
-                 className="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-black/60 transition-all min-h-[80px] resize-y"
+                 className="w-full bg-black/40 border border-white/10 rounded-xl py-4 h-16 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-black/60 transition-all"
+                 disabled={isPending || isSuccess}
                />
             </div>
 
@@ -147,22 +134,23 @@ export const BookSession: React.FC = () => {
                  onBlur={() => setFocus(null)}
                  className="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-black/60 transition-all min-h-[160px] resize-y"
                  required
+                 disabled={isPending || isSuccess}
                />
             </div>
 
-            <Button 
-              type="submit" 
-              variant="primary" 
+            <Button
+              type="submit"
+              variant="primary"
               className="w-full text-lg h-14 mt-4"
-              disabled={status === 'sending' || status === 'sent'}
+              disabled={isPending || isSuccess}
             >
-               {status === 'sending' ? (
+               {isPending ? (
                  <span className="flex items-center gap-2">
-                   <Loader2 className="animate-spin" size={24} /> Processing...
+                   <Loader2 className="animate-spin" size={24} /> Sending...
                  </span>
-               ) : status === 'sent' ? (
-                 <span className="flex items-center gap-2 text-green-400">
-                    Request Sent!
+               ) : isSuccess ? (
+                 <span className="flex items-center gap-2">
+                    <CheckCircle size={24} /> Request Sent!
                  </span>
                ) : (
                  <span className="flex items-center gap-2">
@@ -170,6 +158,12 @@ export const BookSession: React.FC = () => {
                  </span>
                )}
             </Button>
+
+            {isError && (
+              <p className="text-red-400 text-sm mt-4 text-center">
+                {error?.message || 'Failed to submit booking. Please try again.'}
+              </p>
+            )}
             
           </form>
         </div>
