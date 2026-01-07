@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Search, ArrowUpRight, Calendar, Clock } from "lucide-react";
+import { Search, ArrowUpRight, Calendar, Clock, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   usePosts,
   useFeaturedPosts,
@@ -11,27 +11,37 @@ import { Newsletter } from "./Newsletter";
 export const BlogList: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const { data: categoriesData } = useCategories();
   const { data: featuredData } = useFeaturedPosts();
   const { data: postsData, isLoading } = usePosts({
     category: activeCategory !== "All" ? activeCategory : undefined,
+    page: currentPage,
+    per_page: 9,
   });
 
   const categories = ["All", ...(categoriesData?.data || [])];
   const featuredPost = featuredData?.data?.[0];
+  const pagination = postsData?.meta;
 
   const gridPosts = (postsData?.data || []).filter((p) => {
-    if (featuredPost && p.id === featuredPost.id) return false;
+    if (featuredPost && p.id === featuredPost.id && currentPage === 1) return false;
     const matchesSearch = p.title
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
     return matchesSearch;
   });
 
-  console.log("featuredPost", featuredData);
-  console.log("postsData", postsData);
-  console.log("gridPosts", gridPosts);
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCategoryChange = (category: string) => {
+    setActiveCategory(category);
+    setCurrentPage(1); // Reset to first page when changing category
+  };
   return (
     <div className="min-h-screen pt-28 pb-20 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -82,7 +92,7 @@ export const BlogList: React.FC = () => {
               {categories.map((cat) => (
                 <button
                   key={cat}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => handleCategoryChange(cat)}
                   className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 relative ${
                     activeCategory === cat
                       ? "bg-brand-accent text-brand-dark shadow-[0_0_20px_rgba(34,211,238,0.6)] scale-105 z-10"
@@ -235,10 +245,80 @@ export const BlogList: React.FC = () => {
               onClick={() => {
                 setActiveCategory("All");
                 setSearchQuery("");
+                setCurrentPage(1);
               }}
               className="mt-4 text-brand-accent hover:underline"
             >
               Clear filters
+            </button>
+          </div>
+        )}
+
+        {/* Pagination */}
+        {!isLoading && pagination && pagination.last_page > 1 && (
+          <div className="flex justify-center items-center gap-2 mt-16 mb-8">
+            <button
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all ${
+                currentPage === 1
+                  ? "border-white/10 text-gray-600 cursor-not-allowed"
+                  : "border-white/10 text-gray-400 hover:text-white hover:border-brand-accent/50 hover:bg-white/5"
+              }`}
+            >
+              <ChevronLeft size={18} />
+              <span className="hidden sm:inline">Previous</span>
+            </button>
+
+            <div className="flex items-center gap-2">
+              {Array.from({ length: pagination.last_page }, (_, i) => i + 1).map((page) => {
+                // Show first page, last page, current page, and pages around current
+                const showPage =
+                  page === 1 ||
+                  page === pagination.last_page ||
+                  (page >= currentPage - 1 && page <= currentPage + 1);
+
+                const showEllipsis =
+                  (page === currentPage - 2 && currentPage > 3) ||
+                  (page === currentPage + 2 && currentPage < pagination.last_page - 2);
+
+                if (!showPage && !showEllipsis) return null;
+
+                if (showEllipsis) {
+                  return (
+                    <span key={page} className="text-gray-600 px-2">
+                      ...
+                    </span>
+                  );
+                }
+
+                return (
+                  <button
+                    key={page}
+                    onClick={() => handlePageChange(page)}
+                    className={`w-10 h-10 rounded-xl border transition-all ${
+                      currentPage === page
+                        ? "bg-brand-accent text-brand-dark border-brand-accent shadow-[0_0_15px_rgba(34,211,238,0.4)] font-bold"
+                        : "border-white/10 text-gray-400 hover:text-white hover:border-brand-accent/50 hover:bg-white/5"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === pagination.last_page}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all ${
+                currentPage === pagination.last_page
+                  ? "border-white/10 text-gray-600 cursor-not-allowed"
+                  : "border-white/10 text-gray-400 hover:text-white hover:border-brand-accent/50 hover:bg-white/5"
+              }`}
+            >
+              <span className="hidden sm:inline">Next</span>
+              <ChevronRight size={18} />
             </button>
           </div>
         )}
