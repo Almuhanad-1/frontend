@@ -50,6 +50,8 @@ export const BlogDetail: React.FC = () => {
     );
   }
 
+  console.log(post);
+
   if (!post) {
     return (
       <div className="min-h-screen pt-24 pb-20 flex flex-col items-center justify-center">
@@ -197,7 +199,7 @@ export const BlogDetail: React.FC = () => {
             )}
 
             <div className="prose prose-lg prose-invert max-w-none text-gray-300 mb-12 leading-relaxed">
-              <div dangerouslySetInnerHTML={{ __html: post.content }} />
+              <div dangerouslySetInnerHTML={{ __html: post.body }} />
             </div>
 
             {sections.map((section, index) => (

@@ -4,19 +4,23 @@ export interface Post {
   title: string;
   slug: string;
   excerpt: string;
-  content: string;
+  body: string;
   featured_image: string | null;
   category: Category;
   author: Author;
   tags: Tag[];
   published_at: string;
-  read_time: number;
-  seo_title?: string;
-  seo_description?: string;
-  seo_keywords?: string[];
+  read_time: string | number;
   is_featured: boolean;
-  created_at: string;
-  updated_at: string;
+  sections: BlogSection[];
+  downloads: BlogDownload[];
+  seo?: {
+    title: string;
+    description: string;
+    keywords: string[];
+  };
+  created_at?: string;
+  updated_at?: string;
 }
 
 export interface Category {
@@ -69,6 +73,12 @@ export interface PostsResponse {
     last_page: number;
     per_page: number;
     total: number;
+  };
+  links?: {
+    first: string | null;
+    last: string | null;
+    next: string | null;
+    prev: string | null;
   };
 }
 
