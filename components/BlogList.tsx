@@ -102,8 +102,7 @@ export const BlogList: React.FC = () => {
             style={{ animationDelay: "0.2s" }}
           >
             <Link
-              to="/blog/$slug"
-              params={{ slug: featuredPost.slug }}
+              to={`/blog/${featuredPost.slug}`}
               className="group relative bg-brand-card/40 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/30 transition-all duration-500 hover:shadow-glass-dark block"
             >
               <div className="grid grid-cols-1 lg:grid-cols-2">
@@ -174,8 +173,7 @@ export const BlogList: React.FC = () => {
             {gridPosts.map((post, index) => (
               <Link
                 key={post.id}
-                to="/blog/$slug"
-                params={{ slug: post.slug }}
+                to={`/blog/${post.slug}`}
                 className="group flex flex-col bg-brand-card/40 border border-white/10 rounded-3xl overflow-hidden hover:border-brand-accent/30 transition-all duration-500 hover:translate-y-[-5px] shadow-lg hover:shadow-glass-dark animate-fade-in-up"
                 style={{ animationDelay: `${0.3 + index * 0.1}s` }}
               >
