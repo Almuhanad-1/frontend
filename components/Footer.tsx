@@ -11,6 +11,7 @@ export const Footer: React.FC = () => {
   const matchRoute = useMatchRoute();
 
   // Form State
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const { mutate: subscribe, isPending, isSuccess, isError, error } = useSubscribeMutation();
 
@@ -38,12 +39,13 @@ export const Footer: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    if (!email.trim() || !name.trim()) return;
 
     subscribe(
-      { email, type: 'newsletter' },
+      { name, email, type: 'newsletter' },
       {
         onSuccess: () => {
+          setName('');
           setEmail('');
         },
       }
@@ -119,22 +121,35 @@ export const Footer: React.FC = () => {
                  Get practical personal branding and content guidance every week
                </p>
                
-               <form className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start items-center" onSubmit={handleSubmit}>
-                  <div className="relative group w-full sm:w-auto flex-1">
-                     <input
-                       type="email"
-                       placeholder="Your email address"
-                       value={email}
-                       onChange={(e) => setEmail(e.target.value)}
-                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 h-12 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-white/10 transition-all"
-                       required
-                       disabled={isPending || isSuccess}
-                     />
+               <form className="flex flex-col gap-3 justify-center lg:justify-start items-stretch" onSubmit={handleSubmit}>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                     <div className="relative group w-full sm:w-auto flex-1">
+                        <input
+                          type="text"
+                          placeholder="Your name"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 h-12 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-white/10 transition-all"
+                          required
+                          disabled={isPending || isSuccess}
+                        />
+                     </div>
+                     <div className="relative group w-full sm:w-auto flex-1">
+                        <input
+                          type="email"
+                          placeholder="Your email address"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 h-12 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-white/10 transition-all"
+                          required
+                          disabled={isPending || isSuccess}
+                        />
+                     </div>
                   </div>
                   <Button
                     type="submit"
                     variant="primary"
-                    className="h-12 px-6 text-base w-full sm:w-auto min-w-[120px]"
+                    className="h-12 px-6 text-base w-full min-w-[120px]"
                     disabled={isPending || isSuccess}
                   >
                      {isPending ? (
