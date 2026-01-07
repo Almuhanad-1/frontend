@@ -1,16 +1,17 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Send, User, Mail, Loader2 } from 'lucide-react';
+import { Send, User, Mail, Loader2, CheckCircle } from 'lucide-react';
 import { Button } from './Button';
+import { useSubscribeMutation } from '../lib/hooks/useMutations';
 
 export const Newsletter: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useState<'name' | 'email' | null>(null);
-  
+
   // Form State
-  const [formData, setFormData] = useState({ name: '', email: '' });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [email, setEmail] = useState('');
+  const { mutate: subscribe, isPending, isSuccess, isError, error } = useSubscribeMutation();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -36,21 +37,16 @@ export const Newsletter: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('sending');
+    if (!email.trim()) return;
 
-    const subject = encodeURIComponent("Newsletter Signup Request");
-    const body = encodeURIComponent(`New subscriber details:\n\nName: ${formData.name}\nEmail: ${formData.email}`);
-    const mailtoUrl = `mailto:desinger.pain@gmail.com?subject=${subject}&body=${body}`;
-    
-    const link = document.createElement('a');
-    link.href = mailtoUrl;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
-    setStatus('sent');
-    setFormData({ name: '', email: '' });
-    setTimeout(() => setStatus('idle'), 3000);
+    subscribe(
+      { email, type: 'newsletter' },
+      {
+        onSuccess: () => {
+          setEmail('');
+        },
+      }
+    );
   };
 
   return (
@@ -122,59 +118,51 @@ export const Newsletter: React.FC = () => {
 
                   {/* Form */}
                   <form onSubmit={handleSubmit} className="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto pt-2 items-center">
-                     
-                     {/* Name Input */}
-                     <div className={`relative flex-1 w-full group/input ${focus === 'name' ? 'scale-[1.02]' : ''} transition-transform`}>
-                        <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-                           <User size={18} className={`transition-colors ${focus === 'name' ? 'text-brand-accent' : 'text-gray-500'}`} />
-                        </div>
-                        <input 
-                           type="text" 
-                           placeholder="Name" 
-                           value={formData.name}
-                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                           onFocus={() => setFocus('name')}
-                           onBlur={() => setFocus(null)}
-                           className="w-full h-[58px] bg-black/30 border border-white/10 rounded-xl pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-black/50 transition-all"
-                           required
-                        />
-                     </div>
 
                      {/* Email Input */}
                      <div className={`relative flex-1 w-full group/input ${focus === 'email' ? 'scale-[1.02]' : ''} transition-transform`}>
                         <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
                            <Mail size={18} className={`transition-colors ${focus === 'email' ? 'text-brand-accent' : 'text-gray-500'}`} />
                         </div>
-                        <input 
-                           type="email" 
-                           placeholder="Email" 
-                           value={formData.email}
-                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        <input
+                           type="email"
+                           placeholder="Your email address"
+                           value={email}
+                           onChange={(e) => setEmail(e.target.value)}
                            onFocus={() => setFocus('email')}
                            onBlur={() => setFocus(null)}
                            className="w-full h-[58px] bg-black/30 border border-white/10 rounded-xl pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent/50 focus:bg-black/50 transition-all"
                            required
+                           disabled={isPending || isSuccess}
                         />
                      </div>
 
                      {/* Button */}
-                     <Button 
-                        type="submit" 
-                        variant="primary" 
+                     <Button
+                        type="submit"
+                        variant="primary"
                         className="whitespace-nowrap px-8 md:px-10 h-[58px] w-full md:w-auto text-base md:text-lg"
-                        disabled={status === 'sending' || status === 'sent'}
+                        disabled={isPending || isSuccess}
                      >
-                        {status === 'sending' ? (
+                        {isPending ? (
                           <span className="flex items-center gap-2">
-                            <Loader2 className="animate-spin" size={20} /> Opening...
+                            <Loader2 className="animate-spin" size={20} /> Subscribing...
                           </span>
-                        ) : status === 'sent' ? (
-                          'Opened!'
+                        ) : isSuccess ? (
+                          <span className="flex items-center gap-2">
+                            <CheckCircle size={20} /> Subscribed!
+                          </span>
                         ) : (
                           'Join Now'
                         )}
                      </Button>
                   </form>
+
+                  {isError && (
+                    <p className="text-red-400 text-sm mt-2">
+                      {error?.message || 'Failed to subscribe. Please try again.'}
+                    </p>
+                  )}
                   
                </div>
             </div>
