@@ -172,7 +172,7 @@ function App() {
             scrollbar-width: none;
         }
       `}</style>
-    </div>
+    </>
   );
 }
 
